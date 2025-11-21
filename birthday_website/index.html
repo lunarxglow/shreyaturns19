@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday Shreya ✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;600&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ========== Basic / layout ========== */
+  :root{
+    --rose-1:#ffecf4; --rose-2:#ffd1e9; --ink:#1b0812;
+  }
+  html,body{height:100%;margin:0;font-family:'Quicksand',sans-serif;background: transparent;
+color:var(--rose-1);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+ 
+
+  /* overlays and star layers */
+  #starfield, #constellationCanvas { position: fixed; inset:0; z-index:-2; pointer-events:none; }
+ .site-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 7, 16, 0.55); /* 55% opacity black-lavender tint */
+    backdrop-filter: brightness(0.85) saturate(1.1);
+    z-index: -1;
+    pointer-events: none;
+}
+ /* background photo */
+ .bg {
+  position: fixed;
+  inset: 0;
+background-image: url("images/bg.jpg");
+  background-size: cover;
+  background-position: center;
+  z-index: -3;
+}
+
+
+  /* intro overlay */
+  #introOverlay{
+    position:fixed; inset:0; z-index:999; display:flex; align-items:center; justify-content:center; flex-direction:column;
+    background: rgba(5,3,6,0.65); backdrop-filter: blur(4px); text-align:center; padding:20px;
+  }
+  #introOverlay h1{ font-family: 'Cormorant', serif; font-size:2.6rem; color:var(--rose-2); margin-bottom:14px; text-shadow:0 6px 20px rgba(200,100,160,0.12)}
+  #introOverlay p { color: rgba(255,220,235,0.9); margin-bottom:18px }
+  #enterBtn{ padding:14px 28px; border-radius:999px; border:none; background: linear-gradient(180deg,#ffb6df,#ff8cc9); font-weight:700; cursor:pointer; box-shadow:0 12px 36px rgba(255,120,200,0.12) }
+
+  /* container */
+  .container { position:relative; z-index:2; max-width:1100px; margin:64px auto; padding:20px; }
+
+/* LETTERS SECTION */
+.letters-section {
+  max-width: 700px;
+  margin: 80px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.letters-section .section-title {
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+  color: var(--rose-2);
+  font-family: 'Cormorant', serif;
+  letter-spacing: 1px;
+}
+
+/* Individual letter card */
+.letter-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 200, 230, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  margin: 25px 0;
+  border-radius: 18px;
+}
+
+/* Button that opens letter */
+.letter-btn {
+  width: 100%;
+  padding: 15px 20px;
+  border: none;
+  background: rgba(255, 180, 220, 0.15);
+  color: var(--rose-1);
+  font-size: 1.1rem;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+.letter-btn:hover {
+  background: rgba(255, 180, 220, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Hidden letter content */
+.letter-content {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  display: none;
+  line-height: 1.7;
+  text-align: left;
+}
+
+/* For titles inside letters */
+.letter-content h3 {
+  font-family: 'Cormorant', serif;
+  color: var(--rose-2);
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+/* Signature */
+.signed {
+  margin-top: 20px;
+  font-style: italic;
+  color: var(--rose-2);
+}
+
+.letter-polaroid-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 60px;
+  align-items: flex-start;
+}
+
+.side-polaroids {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.side-polaroids .polaroid {
+  width: 140px;
+}
+
+  /* polaroids */
+  .polaroids { margin-top:48px; }
+  .polaroids h3 { font-family:'Cormorant', serif; color:var(--rose-2); font-size:1.9rem; text-align:center; margin-bottom:16px; }
+  .polaroid-grid { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; align-items:flex-start; }
+  .polaroid { width:180px; background:#fff; padding:10px; border-radius:8px; box-shadow:0 14px 40px rgba(5,5,5,0.35); transform: rotate(var(--r, -2deg)); transition: transform .25s ease, box-shadow .25s ease; cursor:pointer; }
+  .polaroid img { width:100%; height:150px; object-fit:cover; border-radius:6px; display:block; }
+  .polaroid:hover { transform: translateY(-8px) rotate(0); box-shadow:0 24px 60px rgba(10,5,10,0.55); }
+
+  /* balloons - absolute images */
+  .balloon { position:absolute; width:64px; user-select:none; cursor:pointer; transition: transform .15s ease; z-index:3; }
+
+  /* cursor sparkle */
+  .cursor { position:fixed; width:14px; height:14px; border-radius:50%; pointer-events:none; transform:translate(-50%,-50%); z-index:9999; box-shadow: 0 0 8px rgba(255,170,210,0.85), 0 0 22px rgba(255,130,190,0.2); background: radial-gradient(circle, #ffd8ee, rgba(255,200,230,0)); }
+
+  /* small screens */
+  @media (max-width:820px){
+    .polaroid { width:140px; }
+    .letter { padding:20px; }
+    #introOverlay h1{ font-size:1.8rem }
+  }
+
+/* ----- Polaroids Beside Letters Layout ----- */
+
+.letter-polaroid-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 60px;
+  align-items: flex-start;
+}
+
+.side-polaroids {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.side-polaroids .polaroid {
+  width: 140px;
+}
+
+</style>
+</head>
+<body>
+
+  <!-- background + overlays -->
+  <div class="bg" aria-hidden="true"></div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <canvas id="constellationCanvas" aria-hidden="true"></canvas>
+  <div class="site-overlay" aria-hidden="true"></div>
+
+  <!-- intro overlay (click Enter to start everything) -->
+  <div id="introOverlay" aria-hidden="false">
+    <h1>Tap to Enter Shreya’s Birthday Universe ✨</h1>
+    <p>Click once to reveal a constellation, play music & open the letter.</p>
+    <button id="enterBtn">Enter</button>
+  </div>
+
+  <!-- page content -->
+  <main class="container" role="main">
+    <!-- letter -->
+<section class="letter-polaroid-wrapper">
+
+  <!-- LEFT SIDE POLAROIDS -->
+  <div class="side-polaroids">
+    <div class="polaroid"><img src="images/p1.jpg">
+</div>
+    <div class="polaroid"><img src="images/p2.jpg">
+</div>
+    <div class="polaroid"><img src="images/p3.jpg">
+</div>
+  </div>
+
+  <!-- MIDDLE (LETTERS) -->
+  <div class="letters-section">
+    <h2 class="section-title">Letters</h2>
+
+    <!-- Letter 1 -->
+    <div class="letter-card">
+      <button class="letter-btn" data-target="letter1">
+        Letter 1 — shreya ji, for you 💌
+      </button>
+      <div id="letter1" class="letter-content">
+        <h3>Letter 1</h3>
+        <p>okay sooo it’s been days and i swear my brain has been doing gymnastics trying to put everything i feel into one stupid paragraph because HOW do you even explain a person like you?? like fr, how do u expect me to squeeze this entire hurricane of gratitude into sentences without combusting?? i literally can't. because nothing i say will ever match what you actually mean to me.
+
+you’re not just a friend… you’re like this whole universe disguised as a person. you showed up in my life and suddenly things made sense... like someone finally turned on the lights. and it’s crazy because i’ve had people before, yeah, but never someone who felt like this. never someone I missed so much that just talking to them made my stupid eyes tear up...THAT'S FUCKIN WEIRD cz who tf cries just bcz they missed talking to smone... and honestly… the fact that you stayed? like ACTUALLY stayed? even when i was convinced you'd leave, even when i wasn't the easiest person to handle that still shocks me. people usually give up. but you? you didn’t. not even once. and i still don’t know why… but i’m so damn grateful you didn’t.
+
+and even when you were breaking, you still held me together. you still checked on me. you still made me feel like I mattered on days I didn’t even matter to myself. and i know i disappear sometimes… i know i wasn’t always there the way you were there for me, but i swear i’m trying. i wanna be for you what you’ve been for me...someone who doesn’t run, someone who stays, someone who holds the messy parts gently instead of judging them.
+
+you saw me... like actually saw me... and didn’t flinch. you loved the parts i hated. you helped me grow. and i don’t think you realise how much that meant to mee. 
+
+and now you're 19. new chapters waiting, new lessons, new wins, new everything. i’m so excited for you it’s stupid. and god, HAPPY 19THHHHH to the girl who somehow became one of the most important constants in my life. thank you for sticking around. for choosing me. for teaching me things i never wanted to admit. for being the kindest, rarest soul. for being the best freaking human alive.
+
+thank you for existing. like actually, genuinely, thank you.
+
+LOVEEEEEEEE UUUU SOOO MUCHHHHH!! <3333 
+
+
+
+</p>
+      </div>
+    </div>
+
+    <!-- Letter 2 -->
+    <div class="letter-card">
+      <button class="letter-btn" data-target="letter2">
+        Letter 2 — A Little More 🌙
+      </button>
+      <div id="letter2" class="letter-content">
+        <h3>Letter 2</h3>
+        <p>Shreya... this one is for the unsent things...
+
+listen…i don’t think you actually understand how badly i suck at this emotional thinggg or shit idkkk. like every time i try to express how much you mean to me, my brain just goes "404 NOT FOUND" and i start acting like a malfunctioning toaster. but lowkey? maybe it’s because it’s 'you'.
+because i can’t just write some cute pinterest-y paragraph and call it a day. you’re not that type of person in my life.
+
+you’re the person my heart automatically runs to when shit falls apart. 
+you’re the one i think of when something good happens AND when something ruins my day.
+like wtf is this??
+why’d you become such a big-ass part of my life without even trying??  it scares meeee
+
+there were days i was convinced you’d leave..... like genuinely convinced
+because who the hell stays after all that??
+who stays through my disappearing acts, my breakdowns, my moods, my “lemme ghost life for a bit” phases?
+you did.
+and that still blows my mind in the most painful, beautiful way...
+
+and i hate how i act like “lol whatever” but bro…
+when i say i’d die if you weren’t in my life anymore?
+i’m not joking.
+like my heart legit clenches thinking about it.
+not romantically...
+just that this is my person and i don’t want to lose her...ever!
+
+you taught me what friendship actually feels like.
+the real kind...
+the “you can show up broken and i won’t flinch” kind.
+the “i’ll call you out but i’ll also defend you like a rabid dog” kind.
+the “i see your ugly parts but i still choose you” kind.
+
+you’re 19 now… which is crazy 
+and i’ve watched you fight things... people would crumble under.
+i’ve watched you make choices people twice your age wouldn’t dare.
+and even when you break down, you come back stronger...not because life is kind to you but because YOU refuse to be weak.
+
+and honestly, you deserve peace that doesn’t demand pain first.
+you deserve people who don’t treat your loyalty like something disposable.
+and if the world isn’t giving you that right now…
+fine.
+i’ll give you double.
+
+and i know i disappear sometimes,
+and i know i fall short,
+and i know i’m not always there the way you are for me…
+but i’m trying.
+and i swear to god i’m not going anywhere.
+you’re stuck with me in this lifetime, next lifetime, every timeline.
+like it or not.
+
+now you’re 19....and i’m just sitting here, thinking about how stupidly lucky i am that i get to be alive at the same time as you. that i get to talk to you, fight with you, laugh with you, annoy you, grow with you.
+do you realise how rare that is??
+meeting a soul you don’t have to perform for???
+that’s a once-in-a-lifetime thingggg 
+that’s divine timing.
+
+happy 19th, idiot.
+you’re my favourite human.
+my safest space.
+my “call even at 2 AM and i’ll pick up” person.
+thank you for existing.
+thank you for staying.
+thank you for being you.
+
+and i hate that i can’t ever put it into words properly.
+i hate that i can’t show you the version of you that lives in my chest... the one who saved me in ways you’ll never fully understand. the one who stayed on days when my mind was a dark, cold room. the one who held my cracks, ugly, worst parts without flinching. the one who could’ve left, should’ve left, but didn’t.
+I LOVE YOU SOOO MUCHHH!!!!!
+
+</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE POLAROIDS -->
+  <div class="side-polaroids">
+    <div class="polaroid"><img src="images/p4.jpg">
+</div>
+    <div class="polaroid"><img src="images/p5.jpg">
+</div>
+    <div class="polaroid"><img src="images/p6.jpg">
+</div>
+  </div>
+
+</section>
+
+
+    <!-- polaroids -->
+    <section class="polaroids" aria-label="Polaroids">
+      <h3>Polaroids & Memories</h3>
+      <div class="polaroid-grid" id="polaroidGrid">
+        <div class="polaroid" data-index="1" style="--r:-4deg">
+          <img src="images/p1.jpg" alt="memory 1">
+        </div>
+        <div class="polaroid" data-index="2" style="--r:3deg">
+         <img src="images/p2.jpg" alt="memory 2">
+        </div>
+        <div class="polaroid" data-index="3" style="--r:-2deg">
+         <img src="images/p3.jpg" alt="memory 3">
+        </div>
+        <div class="polaroid" data-index="4" style="--r:1deg">
+          <img src="images/p4.jpg" alt="memory 4">
+        </div>
+        <div class="polaroid" data-index="5" style="--r:-1deg">
+         <img src="images/p5.jpg" alt="memory 5">
+        </div>
+        <div class="polaroid" data-index="6" style="--r:2deg">
+         <img src="images/p6.jpg" alt="memory 6">
+        </div>
+        <div class="polaroid" data-index="7" style="--r:-3deg">
+          <img src="images/p7.jpg" alt="memory 7">
+        </div>
+        <div class="polaroid" data-index="8" style="--r:4deg">
+         <img src="images/p8.jpg" alt="memory 8">
+        </div>
+        <div class="polaroid" data-index="9" style="--r:-5deg">
+         <img src="images/p9.jpg" alt="memory 9">
+        </div>
+        <div class="polaroid" data-index="10" style="--r:0deg">
+          <img src="images/p10.jpg" alt="memory 10">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- floating balloons (click to pop confetti) -->
+  <img id="ball1" class="balloon" src="images/balloons/ball1.png" alt="balloon 1">
+  <img id="ball2" class="balloon" src="images/balloons/ball2.png" alt="balloon 2">
+ <img id="ball3" class="balloon" src="images/balloons/ball3.png" alt="balloon 3">
+ <img id="ball4" class="balloon" src="images/balloons/ball4.png" alt="balloon 4">
+ <img id="ball5" class="balloon" src="images/balloons/ball5.png" alt="balloon 5">
+
+  <!-- audio (Flask static url) -->
+<audio id="bgm" src="music/bgm.mp3" loop preload="auto"></audio>
+
+  <!-- glitter cursor element -->
+  <div id="cursor" class="cursor" aria-hidden="true"></div>
+
+<script>
+/* ================== UTILITY / DOM READY ================== */
+document.addEventListener('DOMContentLoaded', () => {
+  setupLetters();
+  bindEnter();
+  placeBalloons();
+  bindPolaroidClicks();
+  bindBalloonClicks();
+  bindCursor();
+});
+
+/* ========== START EXPERIENCE (overlay click) ========== */
+function bindEnter(){
+  const enter = document.getElementById('enterBtn');
+  enter.addEventListener('click', () => {
+    startExperience();
+  });
+}
+
+function startExperience(){
+  // audio
+  const audio = document.getElementById('bgm');
+  audio.play().catch(()=>{ /* autoplay may be blocked until interaction - but Enter is an interaction */ });
+
+  // hide intro overlay
+  const overlay = document.getElementById('introOverlay');
+  overlay.style.transition = 'opacity 0.7s ease';
+  overlay.style.opacity = '0';
+  setTimeout(()=> overlay.remove(), 750);
+
+  // start visuals
+  startStarfield();
+  startConstellation(3500); // show constellation for 3.5s then continue
+  runTypewriter();
+  // balloons already moving (placeBalloons)
+}
+
+function setupLetters() {
+  document.querySelectorAll('.letter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.target;
+      const box = document.getElementById(id);
+
+      if (box.style.display === "block") {
+        box.style.display = "none";
+      } else {
+        box.style.display = "block";
+      }
+    });
+  });
+}
+
+/* ================== STARFIELD CANVAS ================== */
+const starCanvas = document.getElementById('starfield');
+const sctx = starCanvas.getContext('2d');
+let starParticles = [];
+function startStarfield(){
+  resizeCanvas(starCanvas);
+  createStars(Math.round(window.innerWidth/8));
+  requestAnimationFrame(animateStars);
+}
+function resizeCanvas(c){
+  c.width = window.innerWidth;
+  c.height = window.innerHeight;
+}
+window.addEventListener('resize', ()=> { resizeCanvas(starCanvas); resizeCanvas(constCanvas); });
+
+function createStars(count){
+  starParticles = [];
+  for(let i=0;i<count;i++){
+    starParticles.push({
+      x: Math.random()*starCanvas.width,
+      y: Math.random()*starCanvas.height,
+      r: Math.random()*1.5 + 0.3,
+      vx: (Math.random()-0.5) * 0.3,
+      vy: (Math.random()-0.5) * 0.3,
+      alpha: 0.5 + Math.random()*0.6
+    });
+  }
+}
+function animateStars(){
+  sctx.clearRect(0,0,starCanvas.width,starCanvas.height);
+  for(const s of starParticles){
+    sctx.beginPath();
+    sctx.fillStyle = `rgba(255,200,230,${s.alpha})`;
+    sctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+    sctx.fill();
+    s.x += s.vx; s.y += s.vy;
+    if(s.x < 0) s.x = starCanvas.width;
+    if(s.x > starCanvas.width) s.x = 0;
+    if(s.y < 0) s.y = starCanvas.height;
+    if(s.y > starCanvas.height) s.y = 0;
+  }
+  requestAnimationFrame(animateStars);
+}
+
+/* ========== CONSTELLATION INTRO (text -> star points -> connect) ========== */
+const constCanvas = document.getElementById('constellationCanvas');
+const cctx = constCanvas.getContext('2d');
+
+function startConstellation(duration = 3000){
+  // prepare canvas
+  constCanvas.width = window.innerWidth;
+  constCanvas.height = window.innerHeight;
+  // create star points from text
+  const text = "HAPPY BIRTHDAY SHREYA";
+  const fontSize = Math.min(Math.max(window.innerWidth/18, 32), 72);
+  cctx.font = `${fontSize}px Cormorant`;
+  // measure and compute baseline
+  const metrics = cctx.measureText(text);
+  const textWidth = metrics.width;
+  const startX = (constCanvas.width - textWidth)/2;
+  const startY = constCanvas.height/2;
+  // create points by sampling each character position
+  const points = [];
+  let x = startX;
+  for (let i=0;i<text.length;i++){
+    // approximate char width by measureText
+    const ch = text[i];
+    const w = cctx.measureText(ch).width;
+    points.push({
+      x: x + w/2 + (Math.random()-0.5)*8,
+      y: startY + (Math.random()-0.5)*14,
+      r: 1 + Math.random()*1.6,
+      connected: false
+    });
+    x += w;
+  }
+
+  // animate points + connecting lines
+  let t = 0;
+  function draw(){
+    cctx.clearRect(0,0,constCanvas.width,constCanvas.height);
+    // draw glow
+    for(const p of points){
+      cctx.beginPath();
+      cctx.fillStyle = 'rgba(255,180,210,0.95)';
+      cctx.arc(p.x, p.y, p.r + Math.sin(t/150 + p.x)*0.4, 0, Math.PI*2);
+      cctx.fill();
+    }
+    // draw connecting lines progressively
+    cctx.strokeStyle = 'rgba(255,160,200,0.7)';
+    cctx.lineWidth = 1.2;
+    for(let i=1;i<points.length;i++){
+      const a = points[i-1], b = points[i];
+      const progress = Math.min(1, (t - i*6)/60); // staggered
+      if(progress > 0){
+        cctx.beginPath();
+        cctx.moveTo(a.x, a.y);
+        cctx.lineTo(a.x + (b.x - a.x)*progress, a.y + (b.y - a.y)*progress);
+        cctx.stroke();
+      }
+    }
+    t += 2;
+    if(t < duration/10 + points.length*10) requestAnimationFrame(draw);
+    else {
+      // fade out the constellation slowly
+      let fade = 1.0;
+      const fadeAnim = setInterval(()=> {
+        cctx.clearRect(0,0,constCanvas.width,constCanvas.height);
+        for(const p of points){
+          cctx.beginPath();
+          cctx.fillStyle = `rgba(255,180,210,${fade*0.95})`;
+          cctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+          cctx.fill();
+        }
+        fade -= 0.04;
+        if(fade <= 0){
+          clearInterval(fadeAnim);
+          cctx.clearRect(0,0,constCanvas.width,constCanvas.height);
+        }
+      }, 40);
+    }
+  }
+  draw();
+}
+
+/* ========== TYPEWRITER LETTER ========== */
+const LETTER_TEXT = `Shreya —\n\nYou are moonlight folded into a laugh. You make ordinary days soft and secret like a petal kept in the pages of a book. Keep being stubbornly radiant. Keep having messy midnight jokes and unwashable kind hearts. I love you, more than I can say here — but here's a start.\n\n— always, (your name)`;
+let typeIndex = 0;
+function runTypewriter(){
+  const el = document.getElementById('letterText');
+  el.textContent = ''; // clear
+  typeIndex = 0;
+  function step(){
+    if(typeIndex < LETTER_TEXT.length){
+      el.textContent += LETTER_TEXT.charAt(typeIndex);
+      typeIndex++;
+      let delay = 18 + (Math.random()*22);
+      if(LETTER_TEXT.charAt(typeIndex-1) === '.' ) delay += 90;
+      if(LETTER_TEXT.charAt(typeIndex-1) === ',' ) delay += 30;
+      setTimeout(step, delay);
+    }
+  }
+  setTimeout(step, 420);
+}
+
+/* ========== CONFETTI (on clicks) ========== */
+function createConfetti(x, y, count = 22){
+  for(let i=0;i<count;i++){
+    const dot = document.createElement('div');
+    dot.style.position = 'fixed';
+    dot.style.left = (x + (Math.random()-0.5)*40) + 'px';
+    dot.style.top = (y + (Math.random()-0.5)*20) + 'px';
+    const size = Math.random()*8 + 5;
+    dot.style.width = size + 'px';
+    dot.style.height = size + 'px';
+    dot.style.borderRadius = '50%';
+    const palette = ['#ffb6d5','#ff8cc9','#ffe0f8','#ffd8ee'];
+    dot.style.background = palette[Math.floor(Math.random()*palette.length)];
+    dot.style.pointerEvents = 'none';
+    dot.style.zIndex = 9999;
+    dot.style.opacity = '1';
+    document.body.appendChild(dot);
+    // physics
+    let vx = (Math.random()-0.5) * 6;
+    let vy = - (Math.random()*6 + 2);
+    const gravity = 0.18 + Math.random()*0.12;
+    const rotate = (Math.random()-0.5) * 10;
+    let life = 0;
+    const id = setInterval(()=>{
+      life++;
+      const left = parseFloat(dot.style.left) + vx;
+      const top = parseFloat(dot.style.top) + vy;
+      dot.style.left = left + 'px';
+      dot.style.top = top + 'px';
+      dot.style.transform = `rotate(${life*rotate}deg)`;
+      vy += gravity;
+      dot.style.opacity = (1 - life/90).toString();
+      if(life > 90){
+        clearInterval(id);
+        dot.remove();
+      }
+    }, 16);
+  }
+}
+
+/* Bind confetti to polaroids & balloons */
+function bindPolaroidClicks(){
+  const polys = document.querySelectorAll('.polaroid');
+  polys.forEach(p => {
+    p.addEventListener('click', (e) => {
+      const rect = p.getBoundingClientRect();
+      createConfetti(rect.left + rect.width/2, rect.top + rect.height/2, 26);
+      // optional: show modal / bigger photo - left as an exercise
+    });
+  });
+}
+function bindBalloonClicks(){
+  const balloons = document.querySelectorAll('.balloon');
+  balloons.forEach(b => {
+    b.addEventListener('click', (e) => {
+      const rect = b.getBoundingClientRect();
+      createConfetti(rect.left + rect.width/2, rect.top + rect.height/2, 34);
+      // pop animation
+      b.style.transform = 'scale(0.1) rotate(-30deg)';
+      setTimeout(()=> b.remove(), 400);
+    });
+  });
+}
+
+/* ========== BALLOONS: placement & float ========== */
+function placeBalloons(){
+  const winW = window.innerWidth;
+  const winH = window.innerHeight;
+  for(let i=1;i<=5;i++){
+    const el = document.getElementById('ball'+i);
+    if(!el) continue;
+    el.style.left = (10 + Math.random() * (winW - 120)) + 'px';
+    el.style.top = (winH * (0.55 + Math.random()*0.35)) + 'px';
+    el.style.opacity = (0.85 + Math.random()*0.15);
+  }
+  floatBalloons();
+}
+let balloonAnim = true;
+function floatBalloons(){
+  const balloons = document.querySelectorAll('.balloon');
+  function step(){
+    balloons.forEach((b, i) => {
+      const top = parseFloat(b.style.top || 0);
+      const newTop = top - (0.3 + Math.sin(Date.now()/2000 + i) * 0.2);
+      b.style.top = (newTop < -120 ? (window.innerHeight + 60) : newTop) + 'px';
+      // small horizontal wobble
+      const left = parseFloat(b.style.left || 0);
+      b.style.left = (left + Math.sin(Date.now()/1500 + i)*0.3) + 'px';
+    });
+    if(balloonAnim) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* ========== GLITTER CURSOR ========== */
+function bindCursor(){
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', (e)=>{
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    // spawn tiny particles near cursor
+    if(Math.random() < 0.12){
+      const tiny = document.createElement('div');
+      tiny.style.position = 'fixed';
+      tiny.style.left = (e.clientX + (Math.random()-0.5)*12) + 'px';
+      tiny.style.top = (e.clientY + (Math.random()-0.5)*12) + 'px';
+      tiny.style.width = tiny.style.height = (3 + Math.random()*5) + 'px';
+      tiny.style.borderRadius = '50%';
+      tiny.style.pointerEvents = 'none';
+      tiny.style.background = 'rgba(255,190,230,0.9)';
+      tiny.style.zIndex = 9999;
+      document.body.appendChild(tiny);
+      tiny.animate([{opacity:1, transform:'translateY(0px) scale(1)'},{opacity:0, transform:'translateY(-12px) scale(0.6)'}], {duration:700, easing:'ease-out'});
+      setTimeout(()=> tiny.remove(), 750);
+    }
+  });
+}
+
+/* ========== ensure canvases resize properly ========== */
+window.addEventListener('resize', () => {
+  if(starCanvas) { starCanvas.width = window.innerWidth; starCanvas.height = window.innerHeight; }
+  if(constCanvas) { constCanvas.width = window.innerWidth; constCanvas.height = window.innerHeight; }
+});
+</script>
+
+</body>
+</html>
